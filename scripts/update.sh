@@ -10,5 +10,6 @@ cd "$(dirname "$0")/.."
 git pull --ff-only --quiet
 if ! cmp -s package-lock.json node_modules/.installed-lock; then
   npm ci --omit=dev
+  mkdir -p node_modules
   cp package-lock.json node_modules/.installed-lock
 fi
