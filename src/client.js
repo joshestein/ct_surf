@@ -111,6 +111,28 @@ function bestTime(section, spot) {
   return bestCell($$(`.spot-row[data-spot="${spot}"] .cell[data-r]`, section))?.dataset.time ?? null;
 }
 
+/**
+ * Load the webcam only while its details block is open. Removing the iframe stops the stream.
+ * @param {HTMLElement} details
+ * @param {boolean} open
+ */
+function syncCam(details, open) {
+  const cam = details.querySelector(".cam");
+  if (!(cam instanceof HTMLElement)) return;
+  const frame = cam.querySelector("iframe");
+  if (!open) {
+    frame?.remove();
+    return;
+  }
+  if (frame) return;
+  const iframe = document.createElement("iframe");
+  iframe.src = cam.dataset.src ?? "";
+  iframe.title = cam.dataset.title ?? "Webcam";
+  iframe.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+  iframe.allowFullscreen = true;
+  cam.append(iframe);
+}
+
 function apply() {
   tabs.forEach((t) => t.setAttribute("aria-pressed", String(t.dataset.day === state.day)));
   for (const section of days) {
@@ -137,6 +159,7 @@ function apply() {
   for (const [details, row] of home) {
     const isOpen = details.dataset.spot === state.spot && row.closest(".day")?.getAttribute("data-day") === state.day;
     details.hidden = !isOpen;
+    syncCam(details, isOpen);
     const target = isOpen && wide.matches ? panelSlot : row;
     if (details.parentElement !== target) target.append(details);
   }

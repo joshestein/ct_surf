@@ -176,9 +176,14 @@ function renderDay(day: ForecastDay, spots: Spot[], snapshots: (Snapshot | null)
 
 function renderRow(spot: Spot, dayLabel: string, columns: Slot[], slots: Slot[] | null, missing: string): string {
   const webcam = spot.webcam
-    ? `<a class="webcam" href="${escape(spot.webcam)}" target="_blank" rel="noopener" aria-label="${escape(spot.name)} webcam">${ICON_CAM}Webcam</a>`
+    ? `<a class="webcam" href="${escape(spot.webcam.page)}" target="_blank" rel="noopener" aria-label="${escape(spot.name)} webcam">${ICON_CAM}Webcam</a>`
     : "";
   const name = `<span class="spot-name"><a class="spot-link" href="${forecastUrl(spot)}" target="_blank" rel="noopener">${escape(spot.name)}</a>${webcam}<span class="old">Old data</span></span>`;
+  // client.js adds the iframe only while the details are open, so a closed Spot streams nothing
+  const cam = spot.webcam
+    ? `
+            <div class="cam" data-src="${escape(spot.webcam.embed)}" data-title="${escape(spot.name)} webcam"></div>`
+    : "";
   if (!slots) {
     return `
         <div class="spot-row" data-spot="${spot.id}">
@@ -213,7 +218,7 @@ function renderRow(spot: Spot, dayLabel: string, columns: Slot[], slots: Slot[] 
           <div class="details" data-spot="${spot.id}" hidden>
             <div role="table" class="slots" aria-label="${escape(spot.name)}, ${dayLabel}">
               <div role="row" class="slot slot-head"><span role="columnheader">Time</span><span role="columnheader">Rate</span><span role="columnheader">Swell</span><span role="columnheader">Wind</span></div>${slotRows}
-            </div>
+            </div>${cam}
           </div>
         </div>`;
 }

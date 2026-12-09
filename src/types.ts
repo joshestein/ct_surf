@@ -5,8 +5,8 @@ export type Spot = {
   name: string;
   /** surf-forecast.com break slug. Several have a suffix because the plain name is a break elsewhere. */
   slug: string;
-  /** See CONTEXT.md "Webcam" */
-  webcam: string | null;
+  /** See CONTEXT.md "Webcam". `page` is the owner's page, `embed` is a player URL that allows framing. */
+  webcam: { page: string; embed: string } | null;
 };
 
 /** See CONTEXT.md "Wind State" */
