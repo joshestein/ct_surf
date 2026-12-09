@@ -130,6 +130,8 @@ function syncCam(details, open) {
   iframe.title = cam.dataset.title ?? "Webcam";
   iframe.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
   iframe.allowFullscreen = true;
+  // YouTube refuses to play without a Referer (error 153). Set here so a server Referrer-Policy cannot remove it.
+  iframe.referrerPolicy = "strict-origin-when-cross-origin";
   cam.append(iframe);
 }
 
