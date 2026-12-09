@@ -5,19 +5,19 @@ The surf forecast for my Cape Town Spots, on one static page at `joshstein.io/su
 ## Local
 
 ```sh
-npm install
-npm start   # writes data/*.json and dist/index.html
-npm test
+pnpm install
+pnpm start   # writes data/*.json and dist/index.html
+pnpm test
 ```
 
 ## VPS setup (once)
 
-1. Install Node 24 with Volta. systemd does not load Volta's PATH, so the unit sets it.
+1. Install Node 24 and pnpm with Volta (`volta install node@24 pnpm`). systemd does not load Volta's PATH, so the unit sets it.
 2. Run as your normal user. `$USER` and `$HOME` expand when pasted.
 
    ```sh
    git clone https://github.com/joshestein/ct_surf.git ~/surf
-   (cd ~/surf && npm ci --omit=dev)
+   (cd ~/surf && pnpm install --frozen-lockfile --prod)
    sudo mkdir -p /var/www/surf && sudo chown $USER /var/www/surf
 
    sudo tee /etc/systemd/system/surf.service >/dev/null <<EOF
@@ -67,7 +67,7 @@ npm test
 
 ## Old data warning on the page
 
-A Spot's fetch failed, and the page shows its last good data. Find the error with `journalctl -u surf.service -n 50`. If every Spot fails at once, surf-forecast.com probably changed its HTML: run `npm test` against a fresh page.
+A Spot's fetch failed, and the page shows its last good data. Find the error with `journalctl -u surf.service -n 50`. If every Spot fails at once, surf-forecast.com probably changed its HTML: run `pnpm test` against a fresh page.
 
 ## Later
 
