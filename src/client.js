@@ -161,9 +161,10 @@ function apply() {
   for (const [details, row] of home) {
     const isOpen = details.dataset.spot === state.spot && row.closest(".day")?.getAttribute("data-day") === state.day;
     details.hidden = !isOpen;
-    syncCam(details, isOpen);
+    if (!isOpen) syncCam(details, false);
     const target = isOpen && wide.matches ? panelSlot : row;
     if (details.parentElement !== target) target.append(details);
+    if (isOpen) syncCam(details, true);
   }
   panelIntro.hidden = wide.matches && !!state.spot;
 }
